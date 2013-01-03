@@ -1,5 +1,7 @@
 The global settings for the plugin can be found in "Tools/Options/Miscellaneous/Gradle". Although in most cases things should work without touching these settings, you should take your time to adjust these settings to your liking.
 
+[[https://raw.github.com/kelemen/wiki-resources/netbeans-gradle-project/scrshots/global-settings.png]]
+
 ### Gradle Installation Directory ###
 
 This is the directory where your Gradle installation is located. If not specified otherwise in the properties of the project, this Gradle build will be used to load Gradle projects and execute tasks. An additional benefit to set this directory is that if it also contains the sources of Gradle, ctrl clicking on class of Gradle in a .gradle file will bring you to the sources of the class. Also the editor in NetBeans will see as if this Gradle build is on the class path of the opened .gradle files. If you leave this field blank, then Gradle will try to deduce the version required to load a project from the Gradle wrapper deployed to the project or if there is no wrapper it will fall-back to the version of the Tooling API embeded with the plugin (currently, 1.0).
