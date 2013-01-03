@@ -1,5 +1,7 @@
 You can find the properties of the project by bringing up the context menu of the project node (e.g.: right clicking on the project node) and selecting "Project Properties". These properties will affect every project in the same multi-project build of the project whose project properties were requested.
 
+[[https://raw.github.com/kelemen/wiki-resources/netbeans-gradle-project/scrshots/project-properties.png]]
+
 ### Profiles ###
 
 There can be multiple profiles/configurations set for a Gradle project. Amongst the profiles there is always a default one ("&lt;Default Profile&gt;") and others can be freely added. Notice in the the "Inherit" checkbox next to each property in the project properties dialog. When you are editting a profile different to the default one and leave the "Inherit" box checked, it will inherit the value from the same property of the default profile (which might also inherit the "factory default"). The default profile property inheritance rule is different from property to property I will describe it in the decription of the property.
