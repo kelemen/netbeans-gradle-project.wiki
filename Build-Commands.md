@@ -1,5 +1,7 @@
 In this plugin each build command you can execute is actually mapped to a Gradle command. Each of these commands can be freely adjusted in the project properties. To adjust these commands go to the project properties and click "Manage Built-In Tasks".
 
+[[https://raw.github.com/kelemen/wiki-resources/netbeans-gradle-project/scrshots/manage-builtin-tasks-dlg.png]]
+
 ### Variables in the definitions ###
 
 In each of the edit boxes, you can use the following variables:
