@@ -1,0 +1,37 @@
+The global settings for the plugin can be found in "Tools/Options/Miscellaneous/Gradle". Although in most cases things should work without touching these settings, you should take your time to adjust these settings to your liking.
+
+### Gradle Installation Directory ###
+
+This is the directory where your Gradle installation is located. If not specified otherwise in the properties of the project, this Gradle build will be used to load Gradle projects and execute tasks. An additional benefit to set this directory is that if it also contains the sources of Gradle, ctrl clicking on class of Gradle in a .gradle file will bring you to the sources of the class. Also the editor in NetBeans will see as if this Gradle build is on the class path of the opened .gradle files. If you leave this field blank, then Gradle will try to deduce the version required to load a project from the Gradle wrapper deployed to the project or if there is no wrapper it will fall-back to the version of the Tooling API embeded with the plugin (currently, 1.0).
+
+As of plugin version 1.1.9, you have additional options here. You might write "?VER=&lt;version-number&gt;" (e.g.: "?VER=1.3" to have Gradle automatically download the specified version of Gradle and use it for the builds. Or you may even write "?DIST=&lt;url&gt;" where you may replace "<url>" with an url to a zip file containing the Gradle distribution. For the reference, you can use "?INST=&lt;path&gt;" which is equivalent to omitting "?INST=".
+
+Regardless of the additional options I recommend to set a local directory of a Gradle build here since if you don't you will lose some editor features of .gradle files. You can always override this in the project properties if you would like so.
+
+### Gradle user home directory ###
+
+This specifies directory where Gradle stores its caches and additional files needed for it to work. Usually you should leave this field blank to use the default but if you have not enough disk space in the default location, you might adjust it to whatever you like.
+
+### JDK used to load Gradle projects ###
+
+As the title suggests, this is the JDK which is used for Gradle projects by default. Also the editor will assume that this JDK is on the classpath of the .gradle files. You should probably set this one to the highest version of JDK available to you.
+
+### Gradle JVM arguments ###
+
+You might add JVM arguments applied to each and every Gradle task execution (even loading projects). The intended purpose is to specify memory constraints for the JVM (e.g.: "-Xmx512m").
+
+### Skip tests for common tasks not directly related to testing ###
+
+As with the Maven plugin, if you don't want to run unit tests just because executing the build command, you should check this. Technically, this will add "-x test" as an argument to appropriate commands.
+
+### Number of projects to cache ###
+
+As the name suggests, this is how many already loaded projects is the plugin allowed to cache in memory. You should really set this to at least the number of projects found in all the openend multi-project builds otherwise you might experience unwanted project reloads in the background.
+
+### Always clear the output window ###
+
+If this is not checked, the plugin will append to the output window of non-blocking tasks (non-blocking tasks are tasks marked so, that is, you whish to wait for them to terminate before starting another tasks). If checked, the output window will be cleared after starting a new Gradle task. Choose your preference.
+
+### Don't add tasks to build script automatically ###
+
+The plugin will add an init script to execute before your tasks. This should not interfere with your build as it only adds "run" and "debug" tasks if you did not add them manually. Regardless, it is technically possible to write a build script which fails with the init script added, so you have the option to disable automatically adding this init script.
