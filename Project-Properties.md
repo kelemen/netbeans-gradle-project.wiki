@@ -19,7 +19,7 @@ The properties of additional profiles are stored in the ".nb-gradle/profiles" di
   1. You can tell Gradle to use the version defined for the Gradle Wrapper by leaving the edit box empty.
   2. You can specify the version of Gradle to use by writing "?VER=&lt;version-of-gradle&gt;". For example: "?VER=1.3".
   3. You can specify the URL of the zip file containing the Gradle distribution by writing "?DIST=&lt;url&gt;". For example: "?DIST=http://services.gradle.org/distributions/gradle-1.3-bin.zip".
-  4. You can specify the location of the local directory containing the Gradle distribution. This is not recommended because you will need to specify an absolute path here and it might not be a good practice to specify absolute path in project properties.
+  4. You can specify the location of the local directory containing the Gradle distribution. This is not recommended because you will need to specify an absolute path here and it might not be a good practice to specify absolute path in project properties. (you may prefix this with "?INST=" but it is not needed)
   
   The factory default for this property is the Gradle distribution specified in the global settings.
 - **Platform for build scripts**: The JDK on the classpath of the build scripts when executing tasks or loading the project. The factory default for this property is the JDK specified for the scripts in the global settings.
