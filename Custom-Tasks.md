@@ -1,5 +1,7 @@
 You can define custom tasks which you expect to execute relatively often. To manage custom tasks go to the project properties and click "Manage Tasks".
 
+[[https://raw.github.com/kelemen/wiki-resources/netbeans-gradle-project/scrshots/manage-custom-tasks-dlg.png]]
+
 ### Variables in the definitions ###
 
 In each of the edit boxes, you can use the following variable (it is possible that new ones will be added in the future):
