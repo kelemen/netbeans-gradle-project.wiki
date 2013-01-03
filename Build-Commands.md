@@ -1,0 +1,27 @@
+In this plugin each build command you can execute is actually mapped to a Gradle command. Each of these commands can be freely adjusted in the project properties. To adjust these commands go to the project properties and click "Manage Built-In Tasks".
+
+### Variables in the definitions ###
+
+In each of the edit boxes, you can use the following variables:
+
+- **${project}**: This will be replaced by the fully qualified name of the project on which you execute a task (except on the root project where it is an empty string). This is advantageous when you want to execute task of project and not the tasks of the subproject (for example: you write ${project}:clean as a task).
+- **${test-file-path}**: The fully qualified name of the class on which you execute the task where "." characters are replaced by "/" characters. This is to support the "test.single" property in Gradle when executing a single test file. Obviously, this is not defined when you not execute a task in a context of a single file.
+- **${selected-class}**: The fully qualified name of the class on which you execute the task. Obviously, this is not defined when you not execute a task in a context of a single file.
+
+### Commands ###
+
+The same inheritance rule applies to these commands as to any property of the project (technically, they are project properties as well). Note that, I may change the factory default for these commands (of course, I will try to be reasonable). You can see the factory defaults greyed out until you change them. Note that commands are always executed as if the current working directory were the project on which the task is executed.
+
+Notice that you can specify if a task is "non-blocing task". The reason to make distinctions about blocking and non-blocking tasks is purely for performance reasons. The rule about them is that if a non-blocking task is currently being executed (you can consider loading a project as a non-blocking task), other tasks will be queued and wait for this task to execute (even blocking tasks). If a currently running task is a blocking task, then subsequent task executions will simply execute concurrently with this task (note that as of currently, no more than 10 tasks may execute concurrently). Not executing tasks concurrently is important to avoid needlessly spawning new Gradle daemon processes (these processes carry out all the work for Gradle and are anything but leightweight processes) because these processes will remain for 3 hours with you if you don't kill them manually.
+
+- **Build**: Whenever you click build anywhere, this is the task to be executed.
+- **Clean**: Whenever you click clean anywhere, this is the task to be executed.
+- **Clean and Build**: Whenever you click clean and build anywhere, this is the task to be executed.
+- **Debug**: Whenever you click debug anywhere, this is the task to be executed. Notice that the default value for this is to simply execute the "debug" task. You don't necessarily have to have a "debug" task defined in the build script because if you don't define it the plugin will add one dynamically. The dynamically added debug task will rely on the "mainClass" property, so you either have to set it in the build script "ext.mainClass=..." or define it through the arguments of the task ("-PmainClass=...").
+- **Debug Single**: Whenever you click "Debug File" on a source file, this is the task to be executed. The notes described for the "Debug" task also applies here but by default this task defines the "mainClass" propery through the arguments. Note that if you overwrite this value in the build script, then "Debug File" will not work properly.
+- **Debug Test Single**: Whenever you click "Debug Test File" on a source file, this is the task to be executed. The notes described for the "Debug" task also applies here but by default this task defines the "mainClass" propery through the arguments (and also "-Dtest.debug"). Note that if you overwrite the "mainClass" property in the build script, then "Debug File" will not work properly.
+- **Generate Javadoc**: Whenever you click generate javadoc anywhere, this is the task to be executed. Note that the "java" plugin of Gradle won't automatically add a "javadoc" task, so you have to add it manually.
+- **Run**: Whenever you click run anywhere, this is the task to be executed. Notice that the default value for this is to simply execute the "run" task. You don't necessarily have to have a "run" task defined in the build script because if you don't define it the plugin will add one dynamically. The dynamically added run task will rely on the "mainClass" property, so you either have to set it in the build script "ext.mainClass=..." or define it through the arguments of the task ("-PmainClass=...").
+- **Run Single**: Whenever you click "Run File" on a source file, this is the task to be executed. The notes described for the "Run" task also applies here but by default this task defines the "mainClass" propery through the arguments. Note that if you overwrite this value in the build script, then "Run File" will not work properly.
+- **Test**: Whenever you click test anywhere, this is the task to be executed. Notice that the default task executes "cleanTest" before testing. Without this Gradle would not rerun tests, it would simply report that the "test" task is "UP-TO-DATE".
+- **Test Single**: Whenever you click "Test File" on a source file, this is the task to be executed.
