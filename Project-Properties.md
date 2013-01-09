@@ -16,7 +16,7 @@ The properties of additional profiles are stored in the ".nb-gradle/profiles" di
 
 - **Source file encoding**: As the name suggests, source files will be assumed to have this character encoding. The string is passed to Charset.forName, so you should specify one that is valid for this method. The factory default is "UTF-8".
 - **Gradle home**: The Gradle distribution used to execute Gradle tasks. There are four ways you can specify the distribution to use:
-  1. You can tell Gradle to use the version defined for the Gradle Wrapper by leaving the edit box empty.
+  1. You can tell Gradle to use the version defined for the Gradle Wrapper by leaving the edit box empty. There is a bug in version 1.1.9 which prevents the plugin from saving this property when doing so (the bug is fixed in the master branch).
   2. You can specify the version of Gradle to use by writing "?VER=&lt;version-of-gradle&gt;". For example: "?VER=1.3".
   3. You can specify the URL of the zip file containing the Gradle distribution by writing "?DIST=&lt;url&gt;". For example: "?DIST=http://services.gradle.org/distributions/gradle-1.3-bin.zip".
   4. You can specify the location of the local directory containing the Gradle distribution. This is not recommended because you will need to specify an absolute path here and it might not be a good practice to specify absolute path in project properties. (you may prefix this with "?INST=" but it is not needed)
