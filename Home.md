@@ -4,4 +4,4 @@ As you might know Gradle is a build tool like Ant and Maven (only it is better :
 
 This plugin will let you open Java based Gradle projects in NetBeans. You might start learning about this plugin by reading the [[Getting Started guide|Getting Started]].
 
-If you plan to build the project from the sources or you want to make some adjustment read more on the [[development|Development]] page.
+If you plan to build the project from the sources or you want to make some adjustment, read more on the [[development|Development]] page.
