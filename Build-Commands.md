@@ -16,6 +16,7 @@ The same inheritance rule applies to these commands as to any property of the pr
 
 Notice that you can specify if a task is "non-blocing task". The reason to make distinctions about blocking and non-blocking tasks is purely for performance reasons. The rule about them is that if a non-blocking task is currently being executed (you can consider loading a project as a non-blocking task), other tasks will be queued and wait for this task to execute (even blocking tasks). If a currently running task is a blocking task, then subsequent task executions will simply execute concurrently with this task (note that as of currently, no more than 10 tasks may execute concurrently). Not executing tasks concurrently is important to avoid needlessly spawning new Gradle daemon processes (these processes carry out all the work for Gradle and are anything but leightweight processes) because these processes will remain for 3 hours with you if you don't kill them manually.
 
+- **Apply Code Changes**: This task is executed when you click "Debug/Apply Code Changes" while debugging. After this task is executed, the classes of the currently active source file are reloaded in the running JVM.
 - **Build**: Whenever you click build anywhere, this is the task to be executed.
 - **Clean**: Whenever you click clean anywhere, this is the task to be executed.
 - **Clean and Build**: Whenever you click clean and build anywhere, this is the task to be executed.

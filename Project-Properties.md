@@ -1,6 +1,7 @@
-You can find the properties of the project by bringing up the context menu of the project node (e.g.: right clicking on the project node) and selecting "Project Properties". These properties will affect every project in the same multi-project build of the project whose project properties were requested.
+General Description
+-------------------
 
-[[https://raw.github.com/kelemen/wiki-resources/netbeans-gradle-project/scrshots/project-properties.png]]
+You can find the properties of the project by bringing up the context menu of the project node (e.g.: right clicking on the project node) and selecting "Project Properties". These properties will affect every project in the same multi-project build of the project whose project properties were requested. As of plugin version 1.2.1 there are more panels you can set properties on. Only the "Gradle project" node allows to use different profiles, other panels will save their settings in ".nb-gradle-properties" (i.e., in the default profile).
 
 ### Profiles ###
 
@@ -12,11 +13,16 @@ The properties of the default profile are stored in the ".nb-gradle-properties" 
 
 The properties of additional profiles are stored in the ".nb-gradle/profiles" directory within the directory containing ".nb-gradle-properties". Each .profile file here is a profile where the name of the file is the name of the profile (note that this implies, that you can only give a name for the profile which is also a valid filename).
 
+Gradle project
+--------------
+
+[[https://raw.github.com/kelemen/wiki-resources/netbeans-gradle-project/scrshots/project-properties.png]]
+
 ### Description of properties ###
 
 - **Source file encoding**: As the name suggests, source files will be assumed to have this character encoding. The string is passed to Charset.forName, so you should specify one that is valid for this method. The factory default is "UTF-8".
 - **Gradle home**: The Gradle distribution used to execute Gradle tasks. There are four ways you can specify the distribution to use:
-  1. You can tell Gradle to use the version defined for the Gradle Wrapper by leaving the edit box empty. There is a bug in version 1.1.9 which prevents the plugin from saving this property when doing so. This bug should be fixed in 1.2.0.
+  1. You can tell Gradle to use the version defined for the Gradle Wrapper by leaving the edit box empty. There is a bug in version 1.1.9 which prevents the plugin from saving this property when doing so. This bug is fixed in 1.2.0.
   2. You can specify the version of Gradle to use by writing "?VER=&lt;version-of-gradle&gt;". For example: "?VER=1.3".
   3. You can specify the URL of the zip file containing the Gradle distribution by writing "?DIST=&lt;url&gt;". For example: "?DIST=http://services.gradle.org/distributions/gradle-1.3-bin.zip".
   4. You can specify the location of the local directory containing the Gradle distribution. This is not recommended because you will need to specify an absolute path here and it might not be a good practice to specify absolute path in project properties. (you may prefix this with "?INST=" but it is not needed)
@@ -33,3 +39,39 @@ By clicking "Manage Tasks", you can specify predefined Gradle tasks which you of
 ### Manage Built-In Tasks ###
 
 By clicking "Manage Built-In Tasks", you can adjust the tasks of every built-in commands (such as build, run, etc.). This is described in detail in the [[description of build commands|Build Commands]].
+
+
+License Header
+--------------
+
+[[https://raw.github.com/kelemen/wiki-resources/netbeans-gradle-project/scrshots/project-properties-license.png]]
+
+Settings on this panel will only affect template files of NetBeans. That is, these settings can be configured, so that NetBeans automatically prepends the license to newly created files.
+
+### Description of properties ###
+
+- **Organization**: Most predefined templates can replace the `organization` variable with a string in the license template. Settings this property allows for such templates to automatically replace the organization name in the license header. Setting this property is optional.
+- **License name**: This is intended to be a short name of your license. If you don't define the license template file yourself, then a license based on this value will be looked up from the predefined license templates of NetBeans. As of NetBeans 7.3, the following licenses are available with the full NetBeans installation (some might only be available if you activate certain plugins):
+  - *apache20*: Apache License 2.0
+  - *bsd*: BSD 2-Clause License
+  - *cddl-netbeans-sun*: NetBeans CDDL/GPL
+  - *epl10*: Eclipse Public License 1.0
+  - *gpl20*: General Public License 2.0
+  - *gpl30*: General Public License 3.0
+  - *lgpl21*: Lesser GPL 2.1
+  - *mit*: MIT License
+
+  This property is mandatory if you want to add license header to your files, if you don't set this property, then license header will not be added automatically (except for the default license).
+- **License template**: This is the path to your license template file to be added to files. If you define a relative path here (which is recommended), it is considered to be relative to the directory of the root project. Note that NetBeans expects this file to be in a certain format, for reference see predefined license templates in "Tools/Templates/Licenses". This property is optional, if you don't set this property then the license will be looked up from the predefined template list of NetBeans.
+
+
+Formatting
+----------
+
+This panel contains the usual formatting rules for this project. You may set this if you don't want to rely on global defaults.
+
+
+Line Endings
+------------
+
+This panel contains the properties for the [Change Line Endings on Save plugin](http://plugins.netbeans.org/plugin/46829/change-line-endings-on-save) if you have it installed.
