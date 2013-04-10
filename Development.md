@@ -2,4 +2,4 @@ In case you want to build the source code, you will need latest version of NetBe
 
 - **Run**: Starts a new instance of NetBeans which will have an initially empty user directory in *build/testuserdir* and therefore changes made to this newly started NetBeans won't affect your installed version of NetBeans. The started NetBeans will have this plugin installed but nothing else, so if you need something, you will have to install it. If you don't clean the project (remove the *testuserdir* directory), your settings will be remebered if you "run" the plugin again.
 - **Debug**: The same as with *run* but debuggin enabled. You can set breakpoints and do anything like with other projects.
-- **Create NBM**: Builds this plugin and creates the *nbm* file which you may use this file to install the plugin manually. Though, if you build the plugin it won't be signed but it doesn't really matter if you install it for yourself.
+- **Create NBM**: Builds this plugin and creates the *nbm* file which you may use to install the plugin manually. Though, if you build the plugin it won't be signed but it doesn't really matter if you install it for yourself.
