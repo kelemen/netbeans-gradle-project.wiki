@@ -10,6 +10,8 @@ In each of the edit boxes, you can use the following variables:
 - **${test-file-path}**: The fully qualified name of the class on which you execute the task where "." characters are replaced by "/" characters. This is to support the "test.single" property in Gradle when executing a single test file. Obviously, this is not defined when you not execute a task in a context of a single file.
 - **${selected-class}**: The fully qualified name of the class on which you execute the task. Obviously, this is not defined when you not execute a task in a context of a single file.
 
+**Note**: You may also use [[custom variables|Custom Task Variables]] (since version 1.2.4).
+
 ### Commands ###
 
 The same inheritance rule applies to these commands as to any property of the project (technically, they are project properties as well). Note that, I may change the factory default for these commands (of course, I will try to be reasonable). You can see the factory defaults greyed out until you change them. Note that commands are always executed as if the current working directory were the project on which the task is executed.
