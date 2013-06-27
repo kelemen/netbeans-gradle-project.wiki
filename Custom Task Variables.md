@@ -70,7 +70,7 @@ Hitting enter on the above dialog will effectively replace the above mentioned v
 Variable definition syntax
 --------------------------
 
-The semi formal BNF grammar is described below. Note that it contains regular expressions and some informal description as well (for more clarity). Also, before and after constant characters in the grammar (except between the initial "${"), you may add as many white space characters as you want.
+The semi formal BNF grammar definition is described below. Note that it contains regular expressions and some informal description as well (for more clarity). Also, before and after constant characters in the grammar (except between the initial "${"), you may add as many white space characters as you want.
 
     ReplacedVariableDef:
         '$' '{' VariableDef '}'
