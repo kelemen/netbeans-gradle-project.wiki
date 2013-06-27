@@ -1,12 +1,12 @@
 For any Gradle command, you may define custom variables to be queried when actually executing the command. This works for custom tasks and built-in commands as well. Custom variables are just like standard variables (e.g.: ${project}) but instead of automatic replacement, you will be asked to provide their value when executing the Gradle command.
 
-The variable definition takes the following form: **${variableName[typeDefinition]:DisplayName}**. In typeArguments and DisplayName, you may escape any specially treated character (e.g.: ']' and '}') by prepending it with a \ (backward slash) character. Both the type definition and the display name is optional, so yuo may write **${variableName[typeDefinition]}**, **${variableName:DisplayName}**, or even **${variableName}**.
+The variable definition takes the following form: **${variableName[typeDefinition]:DisplayName}**. In typeArguments and DisplayName, you may escape any specially treated character (e.g.: ']' and '}') by prepending it with a \ (backward slash) character. Both the type definition and the display name is optional, so you may write **${variableName[typeDefinition]}**, **${variableName:DisplayName}**, or even **${variableName}**.
 
 
 Type definitions
 ----------------
 
-Type definitions take the following form: **typeName:typeArguments**, or simply **typeName* to go with the default arguments.
+Type definitions take the following form: **typeName:typeArguments**, or simply **typeName** to go with the default arguments.
 
 ### String variables ###
 
@@ -22,7 +22,7 @@ Type name: "enum"
 
 Characters to escape in the type argument: ']', '}', ',', ':'.
 
-Enum variables are requested in a combobox. The type argument has a special format, listing the enumerated values: "**value1:DisplayNameOfValue1, value2:DisplayNameOfValue2, ...**". You may add an &#42; (asterisk) character before one of the values to mark it as the one selected by default. If a value need to start with an asterisk, you have to escape the asterisk (\&#42;). The value (e.g.: value1 in the previous example) of the selected item will replace the variable in the command.
+Enum variables are requested in a combobox. The type argument has a special format, listing the enumerated values: **"value1:DisplayNameOfValue1, value2:DisplayNameOfValue2, ..."**. You may add an &#42; (asterisk) character before one of the values to mark it as the one selected by default. If a value need to start with an asterisk, you have to escape the asterisk (\&#42;). The value (e.g.: value1 in the previous example) of the selected item will replace the variable in the command.
 
 Note, you should always specify the type argument for enum variables.
 
@@ -32,7 +32,7 @@ Type name: "bool"
 
 Characters to escape in the type argument: ']', '}', ','.
 
-Boolean variables are requested in a checkbox. The type argument has the following format "**no, yes**". The first value will replace the variable in the script if the checkbox is unchecked, while the second if it is checked. The default type argument is "**false, true**" (unchecked by default). If you want the checkbox to be checked by default start the second value with an &#42; (asterisk) character (e.g.: "**no, &#42;yes**").
+Boolean variables are requested in a checkbox. The type argument has the following format **"no, yes"**. The first value will replace the variable in the script if the checkbox is unchecked, while the second if it is checked. The default type argument is **"false, true"** (unchecked by default). If you want the checkbox to be checked by default start the second value with an &#42; (asterisk) character (e.g.: **"no, &#42;yes"**).
 
 
 Example
