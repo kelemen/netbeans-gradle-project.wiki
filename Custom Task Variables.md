@@ -125,6 +125,12 @@ The semi formal BNF grammar is described below. Note that it contains regular ex
         UncheckedValue ',' CheckedValue
 
     UncheckedValue:
+        BoolValue
+
+    CheckedValue:
+        BoolValue
+
+    BoolValue:
         BoolConstant
         '*' BoolConstant
 
