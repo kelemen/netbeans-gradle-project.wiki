@@ -67,10 +67,22 @@ Hitting enter on the above dialog will effectively replace the above mentioned v
     -Pvar6=no
 
 
+Ideas for what this feature can be used
+---------------------------------------
+
+1. You may create a task which creates a subproject based on project properties. In Gradle, you may define properties via the command line. For example: `-PnewProjectName=MyProject`. The tasks then may use the `newProjectName` property of the `Project` instance. Which in most contexts can be simply referenced as a `newProjectName` variable.
+
+2. Add a simple checkbox to prevent accidentally running tasks, making changes inconvenient to revert (e.g.: deploying artifacts).
+
+3. If a task of the project depends on a property defined in the command line arguments. You may let the user choose it from a GUI. This is especially handy, if there is only a finite set of choices.
+
+4. If you are currently querying anything from the console, you may optionally allow users to define it as a property and skip reading from the console if the property is available. This will allow you to define a custom task in NetBeans from which the user might specify these (note that the console is unavailable, if you run tasks from the IDE). Also, this is especially handy if there is only a finite set of possible choices.
+
+
 Variable definition syntax
 --------------------------
 
-The semi formal BNF grammar definition is described below. Note that it contains regular expressions and some informal description as well (for more clarity). Also, before and after constant characters in the grammar (except between the initial "${"), you may add as many white space characters as you want.
+The semi-formal BNF grammar definition is described below. Note that it contains regular expressions and some informal description as well (for more clarity). Also, before and after constant characters in the grammar (except between the initial "${"), you may add as many white space characters as you want.
 
     ReplacedVariableDef:
         '$' '{' VariableDef '}'
