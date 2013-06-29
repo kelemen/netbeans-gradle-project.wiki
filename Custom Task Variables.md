@@ -120,8 +120,12 @@ The semi-formal BNF grammar definition is described below. Note that it contains
         A string containing any character but '\', '}' and ']' must be escaped.
 
     EnumArgument:
+        MarkableEnumValueDef
+        MarkableEnumValueDef ',' EnumArgument
+
+    MarkableEnumValueDef:
         EnumValueDef
-        EnumValueDef ',' EnumArgument
+        '*' EnumValueDef
 
     EnumValueDef:
         EnumVarReplaceValue
