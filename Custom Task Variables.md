@@ -22,7 +22,7 @@ Type name: "enum"
 
 Characters to escape in the type argument: ']', '}', ',', ':'.
 
-Enum variables are requested in a combobox. The type argument has a special format, listing the enumerated values: **"value1:DisplayNameOfValue1, value2:DisplayNameOfValue2, ..."**. You may add an &#42; (asterisk) character before one of the values to mark it as the one selected by default. If a value need to start with an asterisk, you have to escape the asterisk (\&#42;). The value (e.g.: value1 in the previous example) of the selected item will replace the variable in the command.
+Enum variables are requested in a combobox. The type argument has a special format, listing the enumerated values: **"value1:DisplayNameOfValue1, value2:DisplayNameOfValue2, ..."**. You may add an &#42; (asterisk) character before one of the values to mark it as the one selected by default. If a value need to start with an asterisk, you have to escape the asterisk (&#92;&#42;). The value (e.g.: value1 in the previous example) of the selected item will replace the variable in the command.
 
 Note, you should always specify the type argument for enum variables.
 
