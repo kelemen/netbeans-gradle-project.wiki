@@ -1,6 +1,6 @@
 For any Gradle command, you may define custom variables to be queried when actually executing the command. This works for custom tasks and built-in commands as well. Custom variables are just like standard variables (e.g.: ${project}) but instead of automatic replacement, you will be asked to provide their value when executing the Gradle command.
 
-The variable definition takes the following form: **${variableName[typeDefinition]:DisplayName}**. In typeArguments and DisplayName, you may escape any specially treated character (e.g.: ']' and '}') by prepending it with a \ (backward slash) character. Both the type definition and the display name is optional, so you may write **${variableName[typeDefinition]}**, **${variableName:DisplayName}**, or even **${variableName}**.
+The variable definition takes the following form: **${variableName[typeDefinition]:DisplayName}**. In typeDefinition and DisplayName, you may escape any specially treated character (e.g.: ']' and '}') by prepending it with a \ (backward slash) character. Both the type definition and the display name is optional, so you may write **${variableName[typeDefinition]}**, **${variableName:DisplayName}**, or even **${variableName}**.
 
 
 Type definitions
