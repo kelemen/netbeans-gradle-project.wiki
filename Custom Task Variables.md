@@ -97,7 +97,7 @@ The semi-formal BNF grammar definition is described below. Note that it contains
         regexp([A-Za-z0-9\-_\.]+)
 
     DisplayName:
-        Any character but '}' must be escaped.
+        A string containing any character but '\' and '}' must be escaped.
 
     TypeDefinition:
         StringDefinition
@@ -117,7 +117,7 @@ The semi-formal BNF grammar definition is described below. Note that it contains
         "bool" BoolArgument
 
     StringArgument:
-        Any character but '}' and ']' must be escaped.
+        A string containing any character but '\', '}' and ']' must be escaped.
 
     EnumArgument:
         EnumValueDef
@@ -128,10 +128,10 @@ The semi-formal BNF grammar definition is described below. Note that it contains
         EnumVarReplaceValue ':' EnumVarDisplayName
 
     EnumVarReplaceValue:
-        Any character but '}', ']', '*', ':' and ',' must be escaped.
+        A string containing any character but '\', '}', ']', '*', ':' and ',' must be escaped.
 
     EnumVarDisplayName:
-        Any character but '}', ']', and ',' must be escaped.
+        A string containing any character but '\', '}', ']', and ',' must be escaped.
 
     BoolArgument:
         UncheckedValue ',' CheckedValue
@@ -147,4 +147,4 @@ The semi-formal BNF grammar definition is described below. Note that it contains
         '*' BoolConstant
 
     BoolConstant:
-        Any character but '}', ']', '*' and ',' must be escaped.
+        A string containing any character but '\', '}', ']', '*' and ',' must be escaped.
