@@ -106,15 +106,15 @@ The semi-formal BNF grammar definition is described below. Note that it contains
 
     StringDefinition:
         "string"
-        "string" StringArgument
+        "string:" StringArgument
 
     EnumDefinition:
         "enum"
-        "enum" EnumArgument
+        "enum:" EnumArgument
 
     BoolDefinition:
         "bool"
-        "bool" BoolArgument
+        "bool:" BoolArgument
 
     StringArgument:
         A string containing any character but '\', '}' and ']' must be escaped.
