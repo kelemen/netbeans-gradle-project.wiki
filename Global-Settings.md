@@ -18,6 +18,10 @@ This specifies directory where Gradle stores its caches and additional files nee
 
 As the title suggests, this is the JDK which is used for Gradle projects by default. Also the editor will assume that this JDK is on the classpath of the .gradle files. You should probably set this one to the highest version of JDK available to you.
 
+### Allow using Gradle 1.8 API ###
+
+Allows using the new API introduced in Gradle 1.8 (note that Gradle 1.8 is itself broken, no matter what API is being used). You should have this checkbox checked unless it breaks something for you as it understands your project better. Note that when using the new API, sources are not downloaded automatically but can be downloaded by right clicking the dependencies node in the project view.
+
 ### Gradle JVM arguments ###
 
 You might add JVM arguments applied to each and every Gradle task execution (even loading projects). The intended purpose is to specify memory constraints for the JVM (e.g.: "-Xmx512m").
@@ -39,4 +43,7 @@ If this is not checked, the plugin will append to the output window of non-block
 The plugin will add an init script to execute before your tasks. This should not interfere with your build as it only adds "run" and "debug" tasks if you did not add them manually. Regardless, it is technically possible to write a build script which fails with the init script added, so you have the option to disable automatically adding this init script.
 
 ### May rely on source level / target compatibility defined by the build script ###
+
 You may allow the plugin to try to deduce the required Java version from the build scripts. That is, from the `sourceCompatibility` and the `targetCompatibility` properties. Note however, that for this to work properly, you have to apply the `idea` plugin (yes, not a typo, you need the idea plugin) on the root project. Also, you have to also apply the `java` plugin before applying the `idea` plugin on the root project. If you don't want to apply the `java` plugin, then you have to manually adjust the `idea.project.jdkName` and the `idea.project.languageLevel` properties in the root project.
+
+This option is ignored when using the new API introduced in Gradle 1.8 as the new API is reliable without extra configuration.

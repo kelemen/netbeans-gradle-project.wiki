@@ -16,6 +16,18 @@ Once you have adjusted the global properties to your liking, you might proceed t
 
 The project structure of the opened project (in the "Projects" tab) should look similar to usual Java projects (note that this plugin only supports Java based projects). Something what you might see is that if the project you opened contains subprojects (e.g.: you have opened the root project), you will have a "Subprojects". The "Subprojects" node can be unfolded to browse all the subprojects and open them from here if you want. Personally, I usually open the root project and use it to open whatever subprojects I currently need. The "Build Scripts" node is somewhat special to this plugin as well: It contains the .gradle files found in the directory of the project (does not search recursively, if you need other files, you should use the "Files" tab). Other nodes are what their name suggest.
 
+#### Dependencies node ####
+
+Gradle defines dependencies for each [source set](http://www.gradle.org/docs/current/dsl/org.gradle.api.tasks.SourceSet.html). The defined dependencies are compile time and runtime dependencies. However, the plugin categorizes these dependencies into 3 categories
+
+- Compile: Every compile dependency of Gradle.
+- Provided: Compile time dependencies not found within the runtime dependencies.
+- Runtime: The runtime dependencies excluding the dependencies in "Compile".
+
+If NetBeans detects that a source set depends on another source set then the inherited dependencies won't be listed. Note that the dependencies node is for informational purposes only, NetBeans does not actually rely on it.
+
+Since Gradle 1.9-rc-1 (and nightly build "1.10-20131011231056+0000"), NetBeans won't automatically download sources of external dependencies. You have to do this manually by right clicking the dependencies node and selecting "Download Sources".
+
 ### Project Properties ###
 
 Once you had enough of the "Projects" tab or see files with errors even though they should compile, head to project properties. The project properties can be opened from the context menu of the project node: Here choose "Properties". There are lot you can set here but first and foremost, you should know how these properties are stored: All the subprojects in a Gradle project share the same properties. This was a design decision to avoid too many (most likely unnecessary) configurations. The default profile is stored next to the "settings.gradle" file of the project (if there is none, then in the directory of the project) and is named ".nb-gradle-properties". This file was designed so, that usually you can safely commit it to your VCS (other IDEs will simply ignore it). There is another directory located next to ".nb-gradle-properties" called ".nb-gradle". This might store files you might not want to commit to your VCS. Though currently, only the additional profiles you create will be stored here. So understanding this you should adjust the properties of the project. This includes properties which this plugin might not be able to deduce from the build script and many others. For detailed information about the properties, read the [[more detailed guide|Project Properties]].
