@@ -18,7 +18,11 @@ This specifies directory where Gradle stores its caches and additional files nee
 
 As the title suggests, this is the JDK which is used for Gradle projects by default. Also the editor will assume that this JDK is on the classpath of the .gradle files. You should probably set this one to the highest version of JDK available to you.
 
-### Allow using Gradle 1.8 API ###
+### Build script evaluation strategy ###
+
+In case you are using Gradle 1.9 or above, the plugin now can do a better analysis of your build script. This new build script evaluation strategy is enabled by selecting the "Newest possible" strategy. However, this strategy no longer relies on the "idea" plugin of Gradle. If the old evaluation strategy worked for you but this new strategy does not, you can switch back to the old method by selecting "Idea plugin based".
+
+**Important note**: When you are using the new strategy, the sources are no longer downloaded automatically. Instead, you have to manually request so in the context menu of the "Dependencies" node.
 
 Allows using the new API introduced in Gradle 1.8 (note that Gradle 1.8 is itself broken, no matter what API is being used). You should have this checkbox checked unless it breaks something for you as it understands your project better. Note that when using the new API, sources are not downloaded automatically but can be downloaded by right clicking the dependencies node in the project view.
 
