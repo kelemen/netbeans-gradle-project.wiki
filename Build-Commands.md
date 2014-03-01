@@ -7,8 +7,14 @@ In this plugin, each build command you can execute is mapped to a Gradle command
 In each of the edit boxes, you can use the following variables:
 
 - **${project}**: This will be replaced by the fully qualified name of the project on which you execute a task (except on the root project where it is an empty string). This is advantageous when you want to execute task of project and not the tasks of the subproject (for example: you write ${project}:clean as a task).
-- **${test-file-path}**: The fully qualified name of the class on which you execute the task where "." characters are replaced by "/" characters. This is to support the "test.single" property in Gradle when executing a single test file. Obviously, this is not defined when you not execute a task in a context of a single file.
-- **${selected-class}**: The fully qualified name of the class on which you execute the task. Obviously, this is not defined when you not execute a task in a context of a single file.
+- **${platform-dir}**: The path to the JDK specified in the project properties for the "Target platform".
+- **${test-file-path}**: The fully qualified name of the class on which you execute the task where "." characters are replaced by "/" characters. This is to support the "test.single" property in Gradle when executing a single test file. This variable is only meaningful for commands associated with a single file. This is when running, debugging or testing a single file (or method).
+- **${selected-class}**: The fully qualified name of the class on which you execute the task. This variable is only meaningful for commands associated with a single file. This is when running, debugging or testing a single file (or method).
+- **${source-set-name}**: The name of the source set containing the file against which a particular task is being run. This variable is only meaningful for commands associated with a single file. This is when running, debugging or testing a single file (or method).
+- **${source-set-name-capital}**: Same as **${source-set-name}** but the first character is capitalized according to `Locale.ROOT`.
+- **${test-task-name}**: The name of the source set believed to be associated with the file against which a particular task is being run. Currently, it is believed to be something similar to the name of the source set (preferably the same). The heuristic to determine the associated test task is not defined except when it is exactly the same as the name of the source set. This variable is only meaningful for commands associated with a single file. This is when running, debugging or testing a single file (or method).
+- **${test-task-name-capital}**: Same as **${test-task-name}** but the first character is capitalized according to `Locale.ROOT`.
+- **${test-method}**: The fully qualified name of the test method to be tested. This is available for "Run/Debug Focused Test Method".
 
 **Note**: You may also use [[custom variables|Custom Task Variables]] (since version 1.2.4).
 
