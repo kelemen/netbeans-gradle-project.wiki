@@ -15,5 +15,3 @@ For example on Windows, you might have something like this in your `gradle.prope
 - **Run**: Starts a new instance of NetBeans which will have an initially empty user directory in *build/testuserdir* and therefore changes made to this newly started NetBeans won't affect your installed version of NetBeans. The started NetBeans will have this plugin installed but nothing else, so if you need something, you will have to install it. If you don't clean the project (remove the *userdir* directory), your settings will be remebered if you "run" the plugin again.
 - **Debug**: The same as with *run* but debuggin enabled. You can set breakpoints and do anything like with other projects.
 - **Build**: Builds this plugin and creates the *nbm* file which you may use to install the plugin manually. Though, if you build the plugin it won't be signed but it doesn't really matter if you install it for yourself.
-
-**Important note**: The *run* and *debug* commands do not automatically build this project. Therefore, you will have to build the project before running or debugging.
