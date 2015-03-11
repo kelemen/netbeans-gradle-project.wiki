@@ -1,11 +1,16 @@
-In case you want to build the source code, you will need latest version of NetBeans. Opening the project is done the usual way (File/Open Project). As you can see there two projects in the repository and one of them is a gradle project ("netbeans-gradle-default-models"). In order to build the plugin itself, first you must install "netbeans-gradle-default-models" into the local Maven repositry. You have the following options to do this:
+In case you want to build the source code, you will need latest version of NetBeans. Opening the project is done the usual way (File/Open Project).
 
-- From the "netbeans-gradle-default-models" directory. Run `gradlew install`.
-- You can also open "netbeans-gradle-default-models" in NetBeans where you may:
-  - Build the project (this will also run tests).
-  - From the project's context menu: "Tasks/install" (this won't run tests).
+You should have to following properties set in `~/.gradle/gradle.properties`:
 
-Once you have installed "netbeans-gradle-default-models", you will be able to build "netbeans-gradle-plugin".
+- "netBeansExecutable": The absolute path to the executable (including the executable, not just its containing directory) you are using to start NetBeans. If you don't have this property set, the **Run** and **Debug** commands will not work and will ask you to set this property.
+- "jdk5Compiler": If you don't have this property set, the plugin you build will not be able to load projects using JDKs with lower version number than what you used to build this plugin.
+- "jdk7Compiler": If you don't have this property set, the plugin will be built with whatever JDK you have set as the default JDK. Which means, that you will need to run NetBeans with a JDK version you used to build the project (or higher version number).
+
+For example on Windows, you might have something like this in your `gradle.properties`:
+
+    netBeansExecutable=C:\\Program Files\\NetBeans 8.0\\bin\\netbeans64.exe
+    jdk5Compiler=C:\\Program Files (x86)\\Java\\jdk1.5.0_22\\bin\\javac.exe
+    jdk7Compiler=C:\\Program Files (x86)\\Java\\jdk1.7.0_51\\bin\\javac.exe
 
 - **Run**: Starts a new instance of NetBeans which will have an initially empty user directory in *build/testuserdir* and therefore changes made to this newly started NetBeans won't affect your installed version of NetBeans. The started NetBeans will have this plugin installed but nothing else, so if you need something, you will have to install it. If you don't clean the project (remove the *userdir* directory), your settings will be remebered if you "run" the plugin again.
 - **Debug**: The same as with *run* but debuggin enabled. You can set breakpoints and do anything like with other projects.
