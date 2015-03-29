@@ -4,7 +4,7 @@ The plugin heavily relies on the Tooling API of Gradle. This Tooling API is used
 
 ### Global Settings ###
 
-After you have installed the Gradle plugin for NetBeans (this plugin), you might first want to check the [[global settings|Global Settings]] in NetBeans. These settings allow you to set global defaults for loading and understanding your Gradle projects. Although the plugin will likely work without touching these settings, it is in your best interest to set them properly. You may find these settings in "Tools/Options/Miscellaneous/Gradle".
+After you have installed the Gradle plugin for NetBeans (this plugin), you might first want to check the [[global settings|1 - Global Settings/_Sidebar]] in NetBeans. These settings allow you to set global defaults for loading and understanding your Gradle projects. Although the plugin will likely work without touching these settings, it is in your best interest to set them properly. You may find these settings in "Tools/Options/Miscellaneous/Gradle".
 
 Once you have adjusted the global properties to your liking, you might proceed to open an existing Gradle project (or you might create a new one with the wizard which will also open the created project). Opening the project works the same way as with any other NetBeans project: Select the directory of the project and choose open project. There are three kinds of directory which this plugin recognizes as Gradle projects:
 
