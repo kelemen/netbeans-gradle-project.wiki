@@ -2,7 +2,7 @@
 
 - [[Home]]
 - [[Getting-Started]]
-- [[Gradle Installation]]
-- [[Profiles]]
+- [[Global Settings|Gradle Installation]]
+- [[Project Properties|Profiles]]
 - [[Development]]
 - [[Custom Task Variables]]
