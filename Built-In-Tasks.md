@@ -15,6 +15,7 @@ In each of the edit boxes, you can use the following variables:
 - **${test-task-name}**: The name of the source set believed to be associated with the file against which a particular task is being run. Currently, it is believed to be something similar to the name of the source set (preferably the same). The heuristic to determine the associated test task is not defined except when it is exactly the same as the name of the source set. This variable is only meaningful for commands associated with a single file. This is when running, debugging or testing a single file (or method).
 - **${test-task-name-capital}**: Same as **${test-task-name}** but the first character is capitalized according to `Locale.ROOT`.
 - **${test-method}**: The fully qualified name of the test method to be tested. This is available for "Run/Debug Focused Test Method".
+- **${env.XXX}**: The value of the given *XXX* environment variable. If the variable does not exist, the variable will be treated as a custom task variable. (since version 1.3.6)
 
 **Note**: You may also use [[custom variables|Custom Task Variables]] (since version 1.2.4).
 
