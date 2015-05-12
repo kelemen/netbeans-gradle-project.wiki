@@ -7,6 +7,8 @@ You can define custom tasks which you expect to execute relatively often. That i
 In each of the edit boxes, you can use the following variable (it is possible that new ones will be added in the future):
 
 - **${project}**: This will be replaced by the fully qualified name of the project on which you execute a task (except on the root project where it is an empty string). This is advantageous when you want to execute task of project and not the tasks of the subproject (for example: you write ${project}:clean as a task).
+- **${platform-dir}**: The path to the JDK specified in the project properties for the "Target platform".
+- **${env.XXX}**: The value of the given *XXX* environment variable. If the variable does not exist, the variable will be treated as a custom task variable. (since version 1.3.6)
 
 **Note**: You may also use [[custom variables|Custom Task Variables]] (since version 1.2.4).
 
