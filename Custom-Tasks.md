@@ -8,7 +8,7 @@ In each of the edit boxes, you can use the following variable (it is possible th
 
 - **${project}**: This will be replaced by the fully qualified name of the project on which you execute a task (except on the root project where it is an empty string). This is advantageous when you want to execute task of project and not the tasks of the subproject (for example: you write ${project}:clean as a task).
 
-**Note**: You may also use [[custom variables|../Custom Task Variables]] (since version 1.2.4).
+**Note**: You may also use [[custom variables|Custom Task Variables]] (since version 1.2.4).
 
 ### Adding new tasks ###
 
