@@ -16,7 +16,7 @@ In each of the edit boxes, you can use the following variables:
 - **${test-task-name-capital}**: Same as **${test-task-name}** but the first character is capitalized according to `Locale.ROOT`.
 - **${test-method}**: The fully qualified name of the test method to be tested. This is available for "Run/Debug Focused Test Method".
 
-**Note**: You may also use [[custom variables|../Custom Task Variables]] (since version 1.2.4).
+**Note**: You may also use [[custom variables|Custom Task Variables]] (since version 1.2.4).
 
 ### Commands ###
 
