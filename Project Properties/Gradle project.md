@@ -28,3 +28,11 @@ The JDK specified for the classpath of the projects. As of 1.2.0, this property 
 ### Source level ###
 
 The source compatibility level for Java source files. This is used only by the editor to allow or disallow language constructs (such as switch over strings). If you allowed so in the global settings or you are using Gradle 1.9 or above, then default value is the one specified by the build script (for this to surely work, you have to use the `idea` plugin). If you didn't allow to rely on the source level specified in the build script, then the default value for this property is the version of the specified target platform (this means, that you usually don't need to set the source level explicitly).
+
+### Init script to apply ###
+
+An init script to be applied every time NetBeans requests Gradle to evaluate the build scripts (this includes both task execution and project model parsing).
+
+### Platform preference ###
+
+This button opens up a window the specify the preference order of installed JDKs. The preference order is used to choose the appropriate JDKs when there are mulitple JDKS with the same version number. Note that these settings are global and not project specific.
