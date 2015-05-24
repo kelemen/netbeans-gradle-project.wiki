@@ -8,3 +8,11 @@ If you want to change the name of the project displayed in the project view, you
 - **${project.group}**: Replaced with the "group" property of the associated Gradle project.
 - **${project.name}**: Replaced with the "name" property of the associated Gradle project. If the name happens to be an empty string, the name of the project directory is used instead. Exception: For the *buildSrc* project (the project used for your build scripts), the name of the parent directory of *buildSrc* is used.
 - **${project.version}**: Replaced with the "version" property of the associated Gradle project.
+
+
+### Sources display mode ###
+
+Defines the way the sources nodes are displayed in the project view. The following modes are currently supported:
+
+- **Default**: All source roots will be listed directly under the project node.
+- **Group by source set**: All the source sets of the project will be listed directly under the project node and unfolding a source set node will reveal the source roots belonging to that particular source set.
