@@ -32,5 +32,5 @@ dependencies {
 }
 ```
 
-Its dependency node will look like:
-TODO: Upload screenshot
+Its dependencies node will look like:
+[[https://raw.github.com/kelemen/wiki-resources/netbeans-gradle-project/scrshots/project-structure/dependencies-node.png]]
