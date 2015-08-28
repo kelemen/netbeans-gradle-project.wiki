@@ -12,19 +12,23 @@ repositories {
 }
 
 sourceSets.main {
-    compileClasspath += files("lib/serverAPI.jar")  // This will provided by the runtime environment
-    compileClasspath += files("extDir")             // This is a directory
+    // This will be provided by the runtime environment
+    compileClasspath += files("lib/serverAPI.jar")
+    // This is a directory
+    compileClasspath += files("extDir")
     compileClasspath += files("lib/hello.jar")
     
     runtimeClasspath += files("extDir")
     runtimeClasspath += files("lib/hello.jar")
-    runtimeClasspath += files("lib/helloimpl.jar")  // Implementation required only in runtime
+    // Implementation required only in runtime
+    runtimeClasspath += files("lib/helloimpl.jar")  
 }
 
 // Maven dependencies
 dependencies {
-    compile 'org.slf4j:slf4j-api:1.7.12'              
-    runtime 'org.slf4j:slf4j-simple:1.7.12'         // Implementation required only in runtime
+    compile 'org.slf4j:slf4j-api:1.7.12'            
+    // Implementation required only in runtime  
+    runtime 'org.slf4j:slf4j-simple:1.7.12'         
 }
 ```
 
