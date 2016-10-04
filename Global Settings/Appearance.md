@@ -8,6 +8,10 @@ If you want to change the name of the project displayed in the project view, you
 - **${project.group}**: Replaced with the "group" property of the associated Gradle project.
 - **${project.name}**: Replaced with the "name" property of the associated Gradle project. If the name happens to be an empty string, the name of the project directory is used instead. Exception: For the *buildSrc* project (the project used for your build scripts), the name of the parent directory of *buildSrc* is used.
 - **${project.version}**: Replaced with the "version" property of the associated Gradle project.
+- **${parent.path}**: Replaced with the "path" property of the parent project of the associated Gradle project. If there is no parent project, it is replaced with an empty string.
+- **${parent.group}**: Replaced with the "group" property of the parent project of the associated Gradle project.
+- **${parent.name}**: Replaced with the "name" property of the parent project of the associated Gradle project.
+- **${parent.version}**: Replaced with the "version" property of the parent project of the associated Gradle project.
 
 
 ### Sources display mode ###

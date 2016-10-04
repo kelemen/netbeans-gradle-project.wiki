@@ -7,6 +7,10 @@ You can find the properties of the project by bringing up the context menu of th
 
 There can be multiple profiles/configurations set for a Gradle project. Amongst the profiles there is always a default one ("&lt;Default Profile&gt;") and others can be freely added. Notice in the the "Inherit" checkbox next to each property in the project properties dialog. When you are editing a profile different to the default one and leave the "Inherit" box checked, it will inherit the value from the same property of the default profile (which might also inherit the "factory default"). The default profile property inheritance rule is different from property to property I will describe it in the description of the property.
 
+### Global defaults ###
+
+You can select the profile named "<Global defaults>". Eventually, all profiles will inherit from this profile and this profile is shared across different projects. Selecting "inherit" for properties in this profile usually means that a default logic will be used to find a value for that property. For example, for target platform and source level, the default logic is to get the value from the build script of the project, so you should always select "inherit" for these properties in the global profile.
+
 ### Storage of profiles ###
 
 The properties of the default profile are stored in the ".nb-gradle-properties" file located in the directory where the "settings.gradle" is located (if there is none, then in the directory of the project).
